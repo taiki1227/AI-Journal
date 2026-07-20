@@ -73,27 +73,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
-?>
-<!doctype html>
-<html lang="ja">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>日記を編集</title>
-    <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header class="site-header">
-    <div class="header-inner">
-        <a class="brand" href="index.php">AI Journal</a>
-        <nav>
-            <a href="index.php">日記</a>
-            <a href="account.php">アカウント</a>
-            <a href="logout.php">ログアウト</a>
-        </nav>
-    </div>
-</header>
 
+$pageTitle = '日記を編集';
+$layoutType = 'app';
+$activeNav = 'journal';
+$bodyClass = '';
+$headerAction = null;
+require __DIR__ . '/app/header.php';
+?>
 <main class="container narrow">
     <?php if (isset($_GET['saved'])): ?>
         <div class="notice success">日記を更新しました。</div>
@@ -136,5 +123,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
     </section>
 </main>
-</body>
-</html>
+<?php require __DIR__ . '/app/footer.php'; ?>

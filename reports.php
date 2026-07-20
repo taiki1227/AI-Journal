@@ -419,30 +419,14 @@ foreach ($monthlyReports as $report) {
         break;
     }
 }
-?>
-<!doctype html>
-<html lang="ja">
-<head>
-    <meta charset="utf-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1"
-    >
-    <title>振り返り</title>
-    <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header class="site-header">
-    <div class="header-inner">
-        <a class="brand" href="index.php">AI Journal</a>
-        <nav>
-            <a href="index.php">日記</a>
-            <a href="account.php">アカウント</a>
-            <a href="logout.php">ログアウト</a>
-        </nav>
-    </div>
-</header>
 
+$pageTitle = '振り返り';
+$layoutType = 'app';
+$activeNav = 'reports';
+$bodyClass = '';
+$headerAction = null;
+require __DIR__ . '/app/header.php';
+?>
 <main class="container">
     <?php if (($_GET['generated'] ?? '') === 'weekly'): ?>
         <div class="notice success">
@@ -730,5 +714,4 @@ foreach ($monthlyReports as $report) {
         <?php endif; ?>
     </section>
 </main>
-</body>
-</html>
+<?php require __DIR__ . '/app/footer.php'; ?>

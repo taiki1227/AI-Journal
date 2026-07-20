@@ -160,27 +160,14 @@ foreach ($entries as &$entry) {
     ) ?: [];
 }
 unset($entry);
-?>
-<!doctype html>
-<html lang="ja">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AI Journal</title>
-    <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header class="site-header">
-    <div class="header-inner">
-        <a class="brand" href="index.php">AI Journal</a>
-        <nav>
-            <a href="reports.php">振り返り</a>
-            <a href="account.php">アカウント</a>
-            <a href="logout.php">ログアウト</a>
-        </nav>
-    </div>
-</header>
 
+$pageTitle = 'AI Journal';
+$layoutType = 'app';
+$activeNav = 'journal';
+$bodyClass = '';
+$headerAction = null;
+require __DIR__ . '/app/header.php';
+?>
 <main class="container">
     <?php if (isset($_GET['registered'])): ?>
         <div class="notice success">アカウントを作成しました。</div>
@@ -336,5 +323,4 @@ unset($entry);
         <?php endif; ?>
     </section>
 </main>
-</body>
-</html>
+<?php require __DIR__ . '/app/footer.php'; ?>

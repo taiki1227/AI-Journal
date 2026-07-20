@@ -50,104 +50,69 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error =
         'メールアドレスまたはパスワードが違います。';
 }
+
+$pageTitle = 'ログイン';
+$layoutType = 'auth';
+$activeNav = '';
+$bodyClass = 'auth-page';
+$headerAction = ['href' => 'register.php', 'label' => '新規登録'];
+require __DIR__ . '/app/header.php';
 ?>
-<!doctype html>
-<html lang="ja">
-<head>
-    <meta charset="utf-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1"
-    >
-    <title>ログイン | AI Journal</title>
-    <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<main class="container narrow">
-    <section class="card auth-card">
-        <p class="eyebrow">Login</p>
-        <div class="auth-hero">
-            <h1 class="auth-brand-title">AI Journal</h1>
-            <p class="auth-brand-copy">
-                気持ちや思考を、AIと一緒にやさしく整理するジャーナルアプリ
-            </p>
+<main class="auth-main">
+    <section class="auth-card" aria-labelledby="login-title">
+        <div class="auth-heading">
+            <p class="eyebrow">WELCOME BACK</p>
+            <h1 id="login-title">ログイン</h1>
+            <p>登録したメールアドレスとパスワードを入力してください。</p>
         </div>
 
-        <h2 class="auth-page-title">ログイン</h2>
-        <p class="muted auth-page-copy">
-            登録したメールアドレスとパスワードでログインしてください。
-        </p>
-
         <?php if ($flash !== null): ?>
-            <div class="notice success">
-                <?= e($flash) ?>
-            </div>
+            <div class="notice success"><?= e($flash) ?></div>
         <?php endif; ?>
 
         <?php if (isset($_GET['deleted'])): ?>
-            <div class="notice success">
-                アカウントと保存データを削除しました。
-            </div>
+            <div class="notice success">アカウントと保存データを削除しました。</div>
         <?php endif; ?>
 
         <?php if ($error !== null): ?>
-            <div class="notice error">
-                <?= e($error) ?>
-            </div>
+            <div class="notice error"><?= e($error) ?></div>
         <?php endif; ?>
 
-        <form method="post">
-            <input
-                type="hidden"
-                name="csrf_token"
-                value="<?= e(csrf_token()) ?>"
-            >
+        <form method="post" class="auth-form">
+            <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
 
             <label>
-                メールアドレス
-                <input
-                    type="email"
-                    name="email"
-                    autocomplete="email"
-                    required
-                >
+                <span>メールアドレス</span>
+                <input type="email" name="email" autocomplete="email" required>
             </label>
 
             <label>
-                パスワード
-                <input
-                    type="password"
-                    name="password"
-                    autocomplete="current-password"
-                    required
-                >
+                <span>パスワード</span>
+                <input type="password" name="password" autocomplete="current-password" required>
             </label>
 
-            <button type="submit">
-                ログイン
-            </button>
+            <button type="submit">ログイン</button>
         </form>
 
-        <div class="auth-links auth-links-split">
-            <a class="link-card" href="register.php">
-                <span class="link-card-title">新規登録</span>
-                <span class="link-card-text">はじめて使う方はこちら</span>
+        <div class="auth-actions" aria-label="その他の操作">
+            <a class="auth-action-card" href="register.php">
+                <span class="auth-action-icon" aria-hidden="true">＋</span>
+                <span class="auth-action-body">
+                    <strong>新規登録</strong>
+                    <small>はじめて利用する方はこちら</small>
+                </span>
+                <span class="auth-action-arrow" aria-hidden="true">→</span>
             </a>
-            <a class="link-card" href="forgot_password.php">
-                <span class="link-card-title">パスワードを忘れた方</span>
-                <span class="link-card-text">再設定メールを送信します</span>
+
+            <a class="auth-action-card" href="forgot_password.php">
+                <span class="auth-action-icon" aria-hidden="true">↻</span>
+                <span class="auth-action-body">
+                    <strong>パスワードを忘れた方</strong>
+                    <small>再設定用のメールを送信します</small>
+                </span>
+                <span class="auth-action-arrow" aria-hidden="true">→</span>
             </a>
         </div>
     </section>
 </main>
-<footer class="site-footer">
-    <div class="footer-inner">
-        <p class="footer-copy">AI Journal</p>
-        <div class="footer-links">
-            <a href="privacy.php">プライバシーポリシー</a>
-            <a href="terms.php">利用規約</a>
-        </div>
-    </div>
-</footer>
-</body>
-</html>
+<?php require __DIR__ . '/app/footer.php'; ?>

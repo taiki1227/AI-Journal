@@ -65,107 +65,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $tokenIsValid = $user !== null;
+
+$pageTitle = '新しいパスワード設定';
+$layoutType = 'auth';
+$activeNav = '';
+$bodyClass = 'auth-page';
+$headerAction = ['href' => 'login.php', 'label' => 'ログイン'];
+require __DIR__ . '/app/header.php';
 ?>
-<!doctype html>
-<html lang="ja">
-<head>
-    <meta charset="utf-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1"
-    >
-    <title>新しいパスワード設定 | AI Journal</title>
-    <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<main class="container narrow">
-    <section class="card">
-        <p class="eyebrow">Password Reset</p>
-        <h1>新しいパスワード設定</h1>
+<main class="auth-main">
+    <section class="auth-card" aria-labelledby="reset-title">
+        <div class="auth-heading">
+            <p class="eyebrow">PASSWORD RESET</p>
+            <h1 id="reset-title">新しいパスワード設定</h1>
+        </div>
 
         <?php if ($error !== null): ?>
-            <div class="notice error">
-                <?= e($error) ?>
-            </div>
+            <div class="notice error"><?= e($error) ?></div>
         <?php endif; ?>
 
         <?php if (!$tokenIsValid): ?>
-            <div class="notice error">
-                再設定URLが無効、
-                または有効期限が切れています。
-            </div>
-
-            <p class="muted">
-                もう一度、パスワード再設定メールを
-                送信してください。
-            </p>
-
-            <div class="auth-links">
-                <a href="forgot_password.php">
-                    再設定メールを送信する
-                </a>
-            </div>
+            <div class="notice error">再設定URLが無効、または有効期限が切れています。</div>
+            <p class="muted">もう一度、パスワード再設定メールを送信してください。</p>
+            <a class="back-link-card" href="forgot_password.php">
+                <span>再設定メールを送信する</span>
+                <span aria-hidden="true">→</span>
+            </a>
         <?php else: ?>
-            <p class="muted">
-                <?= e((string)$user['name']) ?>
-                さんの新しいパスワードを設定します。
-            </p>
-
-            <form method="post">
-                <input
-                    type="hidden"
-                    name="csrf_token"
-                    value="<?= e(csrf_token()) ?>"
-                >
-                <input
-                    type="hidden"
-                    name="token"
-                    value="<?= e($token) ?>"
-                >
-
+            <p class="muted"><?= e((string)$user['name']) ?> さんの新しいパスワードを設定します。</p>
+            <form method="post" class="auth-form">
+                <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
+                <input type="hidden" name="token" value="<?= e($token) ?>">
                 <label>
-                    新しいパスワード
-                    <input
-                        type="password"
-                        name="password"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required
-                    >
+                    <span>新しいパスワード</span>
+                    <input type="password" name="password" minlength="8" autocomplete="new-password" required>
                 </label>
-
                 <label>
-                    新しいパスワード確認
-                    <input
-                        type="password"
-                        name="password_confirm"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required
-                    >
+                    <span>新しいパスワード確認</span>
+                    <input type="password" name="password_confirm" minlength="8" autocomplete="new-password" required>
                 </label>
-
-                <button type="submit">
-                    パスワードを変更
-                </button>
+                <button type="submit">パスワードを変更</button>
             </form>
         <?php endif; ?>
 
-        <div class="auth-links">
-            <a href="login.php">
-                ログイン画面へ戻る
-            </a>
-        </div>
+        <a class="text-back-link" href="login.php">ログイン画面へ戻る</a>
     </section>
 </main>
-<footer class="site-footer">
-    <div class="footer-inner">
-        <p class="footer-copy">AI Journal</p>
-        <div class="footer-links">
-            <a href="privacy.php">プライバシーポリシー</a>
-            <a href="terms.php">利用規約</a>
-        </div>
-    </div>
-</footer>
-</body>
-</html>
+<?php require __DIR__ . '/app/footer.php'; ?>

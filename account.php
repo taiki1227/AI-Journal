@@ -113,34 +113,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$pageTitle = 'アカウント';
+$layoutType = 'app';
+$activeNav = 'account';
+$bodyClass = '';
+$headerAction = null;
+require __DIR__ . '/app/header.php';
 ?>
-<!doctype html>
-<html lang="ja">
-<head>
-    <meta charset="utf-8">
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1"
-    >
-    <title>アカウント | AI Journal</title>
-    <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header class="site-header">
-    <div class="header-inner">
-        <a class="brand" href="index.php">
-            <span class="brand-title">AI Journal</span>
-            <span class="brand-subcopy">AIと一緒に、気持ちと思考をやさしく整理する</span>
-        </a>
-
-        <nav>
-            <a href="index.php">日記</a>
-            <a href="reports.php">振り返り</a>
-            <a href="logout.php">ログアウト</a>
-        </nav>
-    </div>
-</header>
-
 <main class="container narrow">
     <?php if ($error !== null): ?>
         <div class="notice error">
@@ -236,14 +216,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
     </section>
 </main>
-<footer class="site-footer">
-    <div class="footer-inner">
-        <p class="footer-copy">AI Journal</p>
-        <div class="footer-links">
-            <a href="privacy.php">プライバシーポリシー</a>
-            <a href="terms.php">利用規約</a>
-        </div>
-    </div>
-</footer>
-</body>
-</html>
+<?php require __DIR__ . '/app/footer.php'; ?>
