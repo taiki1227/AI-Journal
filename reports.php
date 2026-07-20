@@ -243,7 +243,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'entry_count' => count($entries),
             ]);
 
-            redirect('reports.php?generated=weekly');
+            redirect('reports?generated=weekly');
         }
 
         if ($reportType === 'monthly') {
@@ -350,7 +350,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'entry_count' => count($entries),
             ]);
 
-            redirect('reports.php?generated=monthly');
+            redirect('reports?generated=monthly');
         }
 
         throw new RuntimeException(

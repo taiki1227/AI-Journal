@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'user_id' => $userId,
             ]);
 
-            redirect('journal.php?id=' . $id . '&saved=1');
+            redirect('journal?id=' . $id . '&saved=1');
         } catch (Throwable $exception) {
             error_log($exception->getMessage());
             $error = '更新に失敗しました。同じ日付の日記がないか確認してください。';
@@ -114,7 +114,7 @@ require __DIR__ . '/app/header.php';
             <button type="submit">更新する</button>
         </form>
 
-        <form method="post" action="delete.php" class="danger-form">
+        <form method="post" action="delete" class="danger-form">
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
             <input type="hidden" name="id" value="<?= (int)$entry['id'] ?>">
             <button type="submit" class="button danger">

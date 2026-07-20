@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/app/account.php';
+require __DIR__ . '/app/account_service.php';
 
 if (current_user_id() !== null) {
-    redirect('index.php');
+    redirect('/');
 }
 
 ensure_account_schema();
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         session_regenerate_id(true);
         $_SESSION['user_id'] = (int)$user['id'];
 
-        redirect('index.php');
+        redirect('/');
     }
 
     $error =
@@ -55,7 +55,7 @@ $pageTitle = 'ログイン';
 $layoutType = 'auth';
 $activeNav = '';
 $bodyClass = 'auth-page';
-$headerAction = ['href' => 'register.php', 'label' => '新規登録'];
+$headerAction = ['href' => 'register', 'label' => '新規登録'];
 require __DIR__ . '/app/header.php';
 ?>
 <main class="auth-main">
@@ -95,7 +95,7 @@ require __DIR__ . '/app/header.php';
         </form>
 
         <div class="auth-actions" aria-label="その他の操作">
-            <a class="auth-action-card" href="register.php">
+            <a class="auth-action-card" href="register">
                 <span class="auth-action-icon" aria-hidden="true">＋</span>
                 <span class="auth-action-body">
                     <strong>新規登録</strong>
@@ -104,7 +104,7 @@ require __DIR__ . '/app/header.php';
                 <span class="auth-action-arrow" aria-hidden="true">→</span>
             </a>
 
-            <a class="auth-action-card" href="forgot_password.php">
+            <a class="auth-action-card" href="forgot-password">
                 <span class="auth-action-icon" aria-hidden="true">↻</span>
                 <span class="auth-action-body">
                     <strong>パスワードを忘れた方</strong>

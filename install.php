@@ -173,9 +173,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="notice success">
                 セットアップが完了しました。
             </div>
-            <p><a class="button" href="login.php">ログインする</a></p>
+            <p><a class="button" href="login">ログインする</a></p>
             <p class="muted">
-                ログイン確認後、install.phpはサーバーから削除してください。
+                ログイン確認後、installはサーバーから削除してください。
             </p>
         <?php else: ?>
             <?php if ($error !== null): ?>

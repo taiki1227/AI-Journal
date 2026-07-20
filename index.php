@@ -84,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'entry_date' => $entryDate,
                     ]);
 
-                    redirect('index.php?saved=1&ai=completed');
+                    redirect('/?saved=1&ai=completed');
                 } catch (Throwable $aiException) {
                     error_log($aiException->getMessage());
 
@@ -102,11 +102,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'entry_date' => $entryDate,
                     ]);
 
-                    redirect('index.php?saved=1&ai=failed');
+                    redirect('/?saved=1&ai=failed');
                 }
             }
 
-            redirect('index.php?saved=1');
+            redirect('/?saved=1');
         } catch (Throwable $exception) {
             error_log($exception->getMessage());
             $error = '日記の保存に失敗しました。';
@@ -241,7 +241,7 @@ require __DIR__ . '/app/header.php';
 
                         <div class="entry-actions">
                             <?php if (ai_enabled()): ?>
-                                <form method="post" action="reanalyze.php" class="inline-form">
+                                <form method="post" action="reanalyze" class="inline-form">
                                     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                                     <input type="hidden" name="id" value="<?= (int)$entry['id'] ?>">
                                     <input type="hidden" name="page" value="<?= $page ?>">
@@ -249,7 +249,7 @@ require __DIR__ . '/app/header.php';
                                 </form>
                             <?php endif; ?>
 
-                            <a href="journal.php?id=<?= (int)$entry['id'] ?>">編集・詳細</a>
+                            <a href="journal?id=<?= (int)$entry['id'] ?>">編集・詳細</a>
                         </div>
                     </div>
 

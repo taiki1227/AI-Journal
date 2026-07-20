@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/app/account.php';
+require __DIR__ . '/app/account_service.php';
 
 $userId = require_login();
 ensure_account_schema();
@@ -11,7 +11,7 @@ $user = get_current_user_account($userId);
 
 if ($user === null) {
     destroy_current_session();
-    redirect('login.php');
+    redirect('login');
 }
 
 $error = null;
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             destroy_current_session();
 
-            redirect('login.php?deleted=1');
+            redirect('login?deleted=1');
         } catch (Throwable $exception) {
             if (
                 isset($pdo)
@@ -147,7 +147,7 @@ require __DIR__ . '/app/header.php';
         </dl>
 
         <p>
-            <a href="forgot_password.php">
+            <a href="forgot-password">
                 パスワードを再設定する
             </a>
         </p>

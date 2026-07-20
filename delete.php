@@ -16,7 +16,7 @@ verify_csrf();
 $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 
 if (!$id) {
-    redirect('index.php');
+    redirect('/');
 }
 
 $statement = db()->prepare("
@@ -30,4 +30,4 @@ $statement->execute([
     'user_id' => $userId,
 ]);
 
-redirect('index.php');
+redirect('/');

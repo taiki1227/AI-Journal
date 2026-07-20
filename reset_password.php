@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/app/account.php';
+require __DIR__ . '/app/account_service.php';
 
 ensure_account_schema();
 
@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 . '新しいパスワードでログインしてください。'
             );
 
-            redirect('login.php');
+            redirect('login');
         } catch (Throwable $exception) {
             error_log($exception->getMessage());
             $error =
@@ -70,7 +70,7 @@ $pageTitle = '新しいパスワード設定';
 $layoutType = 'auth';
 $activeNav = '';
 $bodyClass = 'auth-page';
-$headerAction = ['href' => 'login.php', 'label' => 'ログイン'];
+$headerAction = ['href' => 'login', 'label' => 'ログイン'];
 require __DIR__ . '/app/header.php';
 ?>
 <main class="auth-main">
@@ -87,7 +87,7 @@ require __DIR__ . '/app/header.php';
         <?php if (!$tokenIsValid): ?>
             <div class="notice error">再設定URLが無効、または有効期限が切れています。</div>
             <p class="muted">もう一度、パスワード再設定メールを送信してください。</p>
-            <a class="back-link-card" href="forgot_password.php">
+            <a class="back-link-card" href="forgot-password">
                 <span>再設定メールを送信する</span>
                 <span aria-hidden="true">→</span>
             </a>
@@ -108,7 +108,7 @@ require __DIR__ . '/app/header.php';
             </form>
         <?php endif; ?>
 
-        <a class="text-back-link" href="login.php">ログイン画面へ戻る</a>
+        <a class="text-back-link" href="login">ログイン画面へ戻る</a>
     </section>
 </main>
 <?php require __DIR__ . '/app/footer.php'; ?>

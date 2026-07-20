@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/app/account.php';
+require __DIR__ . '/app/account_service.php';
 
 if (current_user_id() !== null) {
-    redirect('index.php');
+    redirect('/');
 }
 
 ensure_account_schema();
@@ -71,7 +71,7 @@ $pageTitle = 'パスワード再設定';
 $layoutType = 'auth';
 $activeNav = '';
 $bodyClass = 'auth-page';
-$headerAction = ['href' => 'login.php', 'label' => 'ログイン'];
+$headerAction = ['href' => 'login', 'label' => 'ログイン'];
 require __DIR__ . '/app/header.php';
 ?>
 <main class="auth-main">
@@ -103,7 +103,7 @@ require __DIR__ . '/app/header.php';
             </form>
         <?php endif; ?>
 
-        <a class="back-link-card" href="login.php">
+        <a class="back-link-card" href="login">
             <span>ログイン画面へ戻る</span>
             <span aria-hidden="true">→</span>
         </a>

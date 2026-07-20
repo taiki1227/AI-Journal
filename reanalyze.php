@@ -19,11 +19,11 @@ $returnPage = filter_input(INPUT_POST, 'page', FILTER_VALIDATE_INT) ?: 1;
 $returnPage = max(1, $returnPage);
 
 if (!$id) {
-    redirect('index.php?page=' . $returnPage);
+    redirect('/?page=' . $returnPage);
 }
 
 if (!ai_enabled()) {
-    redirect('index.php?page=' . $returnPage . '&ai=disabled');
+    redirect('/?page=' . $returnPage . '&ai=disabled');
 }
 
 $statement = db()->prepare("
@@ -88,7 +88,7 @@ try {
     ]);
 
     redirect(
-        'index.php?page=' . $returnPage
+        '/?page=' . $returnPage
         . '&reanalyzed=1&ai=completed'
     );
 } catch (Throwable $exception) {
@@ -104,5 +104,5 @@ try {
         'user_id' => $userId,
     ]);
 
-    redirect('index.php?page=' . $returnPage . '&ai=failed');
+    redirect('/?page=' . $returnPage . '&ai=failed');
 }

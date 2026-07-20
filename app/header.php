@@ -28,13 +28,13 @@ if ($layoutType === 'legal') {
     $layoutType = $isLoggedIn ? 'app' : 'guest';
 }
 
-$brandHref = $isLoggedIn ? 'index.php' : 'login.php';
+$brandHref = $isLoggedIn ? '/' : 'login';
 $fullTitle = $pageTitle === 'AI Journal'
     ? 'AI Journal'
     : $pageTitle . ' | AI Journal';
 
 $bodyClasses = trim('app-shell ' . $bodyClass);
-$assetVersion = '20260720-layout-hotfix-2';
+$assetVersion = '20260720-clean-url-1';
 ?>
 <!doctype html>
 <html lang="ja">
@@ -68,31 +68,31 @@ $assetVersion = '20260720-layout-hotfix-2';
         <?php if ($layoutType === 'app'): ?>
             <nav class="app-nav" aria-label="メインナビゲーション">
                 <a
-                    href="index.php"
+                    href="/"
                     class="<?= $activeNav === 'journal' ? 'active' : '' ?>"
                     <?= $activeNav === 'journal' ? 'aria-current="page"' : '' ?>
                 >日記</a>
                 <a
-                    href="reports.php"
+                    href="reports"
                     class="<?= $activeNav === 'reports' ? 'active' : '' ?>"
                     <?= $activeNav === 'reports' ? 'aria-current="page"' : '' ?>
                 >振り返り</a>
                 <a
-                    href="account.php"
+                    href="account"
                     class="<?= $activeNav === 'account' ? 'active' : '' ?>"
                     <?= $activeNav === 'account' ? 'aria-current="page"' : '' ?>
                 >アカウント</a>
-                <a href="logout.php">ログアウト</a>
+                <a href="logout">ログアウト</a>
             </nav>
         <?php elseif ($layoutType === 'guest'): ?>
             <nav class="guest-nav" aria-label="アカウントナビゲーション">
-                <a href="login.php">ログイン</a>
-                <a class="header-action" href="register.php">新規登録</a>
+                <a href="login">ログイン</a>
+                <a class="header-action" href="register">新規登録</a>
             </nav>
         <?php elseif ($layoutType === 'auth' && $headerAction !== null): ?>
             <a
                 class="header-action"
-                href="<?= e((string)($headerAction['href'] ?? 'login.php')) ?>"
+                href="<?= e((string)($headerAction['href'] ?? 'login')) ?>"
             ><?= e((string)($headerAction['label'] ?? 'ログイン')) ?></a>
         <?php endif; ?>
     </div>

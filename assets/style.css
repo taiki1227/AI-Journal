@@ -171,10 +171,40 @@ button:active,.button:active { transform: translateY(1px); }
 .auth-form > button { margin-top: 4px; }
 .form-grid {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 0 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 22px 20px;
 }
-.field-hint { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 600; }
+
+.form-grid > label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+}
+
+.form-grid > label input {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 0;
+}
+
+.field-label-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 24px;
+    line-height: 1.45;
+}
+
+.field-hint {
+    display: inline;
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
 .auth-actions {
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));

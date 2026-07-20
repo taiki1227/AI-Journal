@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/app/account.php';
+require __DIR__ . '/app/account_service.php';
 
 if (current_user_id() !== null) {
-    redirect('index.php');
+    redirect('/');
 }
 
 ensure_account_schema();
@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_regenerate_id(true);
             $_SESSION['user_id'] = (int)db()->lastInsertId();
 
-            redirect('index.php?registered=1');
+            redirect('/?registered=1');
         } catch (PDOException $exception) {
             error_log($exception->getMessage());
 
@@ -89,7 +89,7 @@ $pageTitle = '新規登録';
 $layoutType = 'auth';
 $activeNav = '';
 $bodyClass = 'auth-page';
-$headerAction = ['href' => 'login.php', 'label' => 'ログイン'];
+$headerAction = ['href' => 'login', 'label' => 'ログイン'];
 require __DIR__ . '/app/header.php';
 ?>
 <main class="auth-main">
@@ -149,8 +149,8 @@ require __DIR__ . '/app/header.php';
                 <label class="consent-row">
                     <input type="checkbox" name="terms_accepted" value="1" required>
                     <span>
-                        <a href="terms.php" target="_blank" rel="noopener">利用規約</a>と
-                        <a href="privacy.php" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、同意します。
+                        <a href="terms" target="_blank" rel="noopener">利用規約</a>と
+                        <a href="privacy" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、同意します。
                     </span>
                 </label>
             </fieldset>
@@ -158,7 +158,7 @@ require __DIR__ . '/app/header.php';
             <button type="submit">同意して登録する</button>
         </form>
 
-        <a class="back-link-card" href="login.php">
+        <a class="back-link-card" href="login">
             <span>登録済みの方はログイン</span>
             <span aria-hidden="true">→</span>
         </a>
