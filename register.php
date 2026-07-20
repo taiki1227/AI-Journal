@@ -109,23 +109,31 @@ require __DIR__ . '/app/header.php';
 
             <div class="form-grid">
                 <label>
-                    <span>名前</span>
+                    <span class="field-label-row">
+                        <span>名前</span>
+                    </span>
                     <input type="text" name="name" maxlength="100" autocomplete="name" required>
                 </label>
 
                 <label>
-                    <span>メールアドレス</span>
+                    <span class="field-label-row">
+                        <span>メールアドレス</span>
+                    </span>
                     <input type="email" name="email" autocomplete="email" required>
                 </label>
 
                 <label>
-                    <span>パスワード</span>
-                    <small class="field-hint">8文字以上</small>
+                    <span class="field-label-row">
+                        <span>パスワード</span>
+                        <small class="field-hint">8文字以上</small>
+                    </span>
                     <input type="password" name="password" minlength="8" autocomplete="new-password" required>
                 </label>
 
                 <label>
-                    <span>パスワード確認</span>
+                    <span class="field-label-row">
+                        <span>パスワード確認</span>
+                    </span>
                     <input type="password" name="password_confirm" minlength="8" autocomplete="new-password" required>
                 </label>
             </div>
