@@ -1,0 +1,14 @@
+# Secret settings
+app/config.php
+app/gemini-config.php
+
+# Logs and local files
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Backups
+backup/
+*.zip
