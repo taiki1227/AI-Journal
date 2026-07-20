@@ -28,6 +28,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     name VARCHAR(100) NULL,
                     email VARCHAR(255) NOT NULL UNIQUE,
                     password_hash VARCHAR(255) NOT NULL,
+                    reset_token_hash CHAR(64) NULL,
+                    reset_token_expires_at DATETIME NULL,
+                    reset_requested_at DATETIME NULL,
+                    age_confirmed_at DATETIME NULL,
+                    terms_accepted_at DATETIME NULL,
+                    terms_version VARCHAR(20) NULL,
+                    privacy_version VARCHAR(20) NULL,
                     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
                         ON UPDATE CURRENT_TIMESTAMP

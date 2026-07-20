@@ -86,7 +86,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="index.php">AI Journal</a>
-        <nav><a href="logout.php">ログアウト</a></nav>
+        <nav>
+            <a href="index.php">日記</a>
+            <a href="account.php">アカウント</a>
+            <a href="logout.php">ログアウト</a>
+        </nav>
     </div>
 </header>
 

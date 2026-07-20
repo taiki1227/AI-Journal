@@ -175,12 +175,17 @@ unset($entry);
         <a class="brand" href="index.php">AI Journal</a>
         <nav>
             <a href="reports.php">振り返り</a>
+            <a href="account.php">アカウント</a>
             <a href="logout.php">ログアウト</a>
         </nav>
     </div>
 </header>
 
 <main class="container">
+    <?php if (isset($_GET['registered'])): ?>
+        <div class="notice success">アカウントを作成しました。</div>
+    <?php endif; ?>
+
     <?php if (isset($_GET['saved'])): ?>
         <div class="notice success">日記を保存しました。</div>
     <?php endif; ?>

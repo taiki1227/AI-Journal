@@ -437,6 +437,7 @@ foreach ($monthlyReports as $report) {
         <a class="brand" href="index.php">AI Journal</a>
         <nav>
             <a href="index.php">日記</a>
+            <a href="account.php">アカウント</a>
             <a href="logout.php">ログアウト</a>
         </nav>
     </div>
@@ -460,7 +461,7 @@ foreach ($monthlyReports as $report) {
     <section class="card">
         <h1>振り返り</h1>
         <p class="muted">
-            日々の日記をもとに、AIが期間全体の感情・話題・
+            日々の日記をもとに、Geminiが期間全体の感情・話題・
             インサイトを整理します。レポートは何度でも再生成できます。
         </p>
     </section>
