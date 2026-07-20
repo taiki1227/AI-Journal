@@ -460,7 +460,7 @@ foreach ($monthlyReports as $report) {
     <section class="card">
         <h1>振り返り</h1>
         <p class="muted">
-            日々の日記をもとに、Geminiが期間全体の感情・話題・
+            日々の日記をもとに、AIが期間全体の感情・話題・
             インサイトを整理します。レポートは何度でも再生成できます。
         </p>
     </section>
