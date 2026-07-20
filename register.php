@@ -124,12 +124,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 <main class="container narrow">
-    <section class="card">
+    <section class="card auth-card">
         <p class="eyebrow">Register</p>
-        <h1>新規登録</h1>
+        <div class="auth-hero">
+            <h1 class="auth-brand-title">AI Journal</h1>
+            <p class="auth-brand-copy">
+                毎日の記録をもとに、AIが感情や気づきを整理するジャーナルアプリ
+            </p>
+        </div>
 
-        <p class="muted">
-            AIと一緒に日々の気持ちや考えを整理します。
+        <h2 class="auth-page-title">新規登録</h2>
+        <p class="muted auth-page-copy">
+            アカウントを作成して、日記とAI振り返りを使い始めましょう。
             本サービスは18歳以上の方が利用できます。
         </p>
 
@@ -196,9 +202,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     value="1"
                     required
                 >
-                <span>
-                    私は18歳以上です。
-                </span>
+                <span class="consent-text">私は18歳以上です。</span>
             </label>
 
             <label class="consent-check">
@@ -208,7 +212,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     value="1"
                     required
                 >
-                <span>
+                <span class="consent-text">
                     <a
                         href="terms.php"
                         target="_blank"
@@ -229,21 +233,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </button>
         </form>
 
-        <div class="auth-links">
-            <a href="login.php">
-                登録済みの方はログイン
-            </a>
-        </div>
-
-        <div class="legal-links">
-            <a href="privacy.php">
-                プライバシーポリシー
-            </a>
-            <a href="terms.php">
-                利用規約
+        <div class="auth-links auth-links-single">
+            <a class="link-card link-card-inline" href="login.php">
+                <span class="link-card-title">登録済みの方はログイン</span>
             </a>
         </div>
     </section>
 </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <p class="footer-copy">AI Journal</p>
+        <div class="footer-links">
+            <a href="privacy.php">プライバシーポリシー</a>
+            <a href="terms.php">利用規約</a>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

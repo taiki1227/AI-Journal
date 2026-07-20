@@ -32,9 +32,9 @@ a {
 }
 
 .header-inner {
-    width: min(900px, calc(100% - 32px));
+    width: min(980px, calc(100% - 32px));
     margin: auto;
-    min-height: 64px;
+    min-height: 82px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -42,8 +42,22 @@ a {
 }
 
 .brand {
-    font-weight: 800;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
     text-decoration: none;
+}
+
+.brand-title {
+    font-size: 29px;
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+.brand-subcopy {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
 }
 
 nav {
@@ -149,6 +163,113 @@ button:hover,
 
 .muted {
     color: var(--muted);
+}
+
+
+.auth-card {
+    padding-top: 34px;
+}
+
+.auth-hero {
+    margin-bottom: 24px;
+}
+
+.auth-brand-title {
+    margin: 0;
+    font-size: clamp(40px, 7vw, 54px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+}
+
+.auth-brand-copy {
+    max-width: 34em;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.auth-page-title {
+    margin-bottom: 8px;
+    font-size: 29px;
+}
+
+.auth-page-copy {
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.link-card:hover {
+    border-color: #aeb6c2;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(24, 31, 42, 0.06);
+}
+
+.link-card-title {
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.link-card-text {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.link-card-inline {
+    align-items: center;
+    text-align: center;
+}
+
+.site-footer {
+    padding: 0 0 32px;
+}
+
+.footer-inner {
+    width: min(560px, calc(100% - 32px));
+    margin: 0 auto;
+    padding-top: 10px;
+    text-align: center;
+}
+
+.footer-copy {
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    text-decoration: none;
+    font-size: 13px;
 }
 
 .entry {
@@ -411,7 +532,20 @@ button:hover,
     text-transform: uppercase;
 }
 
-.auth-links,
+.auth-links {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.auth-links-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.auth-links-single {
+    grid-template-columns: 1fr;
+}
+
 .legal-links {
     display: flex;
     justify-content: center;
@@ -421,35 +555,31 @@ button:hover,
     font-size: 14px;
 }
 
-.legal-links {
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 13px;
-}
-
 .legal-links.left {
     justify-content: flex-start;
 }
 
 .consent-check {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 14px;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.65;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 16px;
     cursor: pointer;
 }
 
 .consent-check input {
-    flex: 0 0 auto;
-    display: block;
     width: 18px;
     height: 18px;
     margin: 4px 0 0;
+    padding: 0;
+}
+
+.consent-text {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.75;
 }
 
 .consent-check a {
@@ -537,5 +667,27 @@ button.danger,
         justify-content: flex-end;
         flex-wrap: wrap;
         gap: 7px 13px;
+    }
+
+    .auth-links-split {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        width: min(560px, calc(100% - 32px));
+    }
+
+    .brand-title {
+        font-size: 24px;
+    }
+
+    .brand-subcopy {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 760px) {
+    .brand-subcopy {
+        display: none;
     }
 }

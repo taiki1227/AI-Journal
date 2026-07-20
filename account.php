@@ -129,7 +129,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="index.php">
-            AI Journal
+            <span class="brand-title">AI Journal</span>
+            <span class="brand-subcopy">AIと一緒に、気持ちと思考をやさしく整理する</span>
         </a>
 
         <nav>
@@ -170,15 +171,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 パスワードを再設定する
             </a>
         </p>
-
-        <div class="legal-links left">
-            <a href="privacy.php">
-                プライバシーポリシー
-            </a>
-            <a href="terms.php">
-                利用規約
-            </a>
-        </div>
     </section>
 
     <section class="card danger-zone">
@@ -244,5 +236,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </form>
     </section>
 </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <p class="footer-copy">AI Journal</p>
+        <div class="footer-links">
+            <a href="privacy.php">プライバシーポリシー</a>
+            <a href="terms.php">利用規約</a>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

@@ -158,5 +158,14 @@ $tokenIsValid = $user !== null;
         </div>
     </section>
 </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <p class="footer-copy">AI Journal</p>
+        <div class="footer-links">
+            <a href="privacy.php">プライバシーポリシー</a>
+            <a href="terms.php">利用規約</a>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

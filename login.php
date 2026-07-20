@@ -64,11 +64,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 <main class="container narrow">
-    <section class="card">
+    <section class="card auth-card">
         <p class="eyebrow">Login</p>
-        <h1>AI Journal</h1>
-        <p class="muted">
-            ログインして日記を開く
+        <div class="auth-hero">
+            <h1 class="auth-brand-title">AI Journal</h1>
+            <p class="auth-brand-copy">
+                気持ちや思考を、AIと一緒にやさしく整理するジャーナルアプリ
+            </p>
+        </div>
+
+        <h2 class="auth-page-title">ログイン</h2>
+        <p class="muted auth-page-copy">
+            登録したメールアドレスとパスワードでログインしてください。
         </p>
 
         <?php if ($flash !== null): ?>
@@ -121,24 +128,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </button>
         </form>
 
-        <div class="auth-links">
-            <a href="register.php">
-                新規登録
+        <div class="auth-links auth-links-split">
+            <a class="link-card" href="register.php">
+                <span class="link-card-title">新規登録</span>
+                <span class="link-card-text">はじめて使う方はこちら</span>
             </a>
-            <a href="forgot_password.php">
-                パスワードを忘れた方
-            </a>
-        </div>
-
-        <div class="legal-links">
-            <a href="privacy.php">
-                プライバシーポリシー
-            </a>
-            <a href="terms.php">
-                利用規約
+            <a class="link-card" href="forgot_password.php">
+                <span class="link-card-title">パスワードを忘れた方</span>
+                <span class="link-card-text">再設定メールを送信します</span>
             </a>
         </div>
     </section>
 </main>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <p class="footer-copy">AI Journal</p>
+        <div class="footer-links">
+            <a href="privacy.php">プライバシーポリシー</a>
+            <a href="terms.php">利用規約</a>
+        </div>
+    </div>
+</footer>
 </body>
 </html>
