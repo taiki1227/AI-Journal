@@ -261,9 +261,7 @@ unset($entry);
                         </div>
                     </div>
 
-                    <div class="entry-content">
-                        <?= nl2br(e((string)$entry['content'])) ?>
-                    </div>
+                    <div class="entry-content"><?= nl2br(e((string)$entry['content'])) ?></div>
 
                     <?php if ($entry['ai_status'] === 'completed'): ?>
                         <details class="ai-details">
