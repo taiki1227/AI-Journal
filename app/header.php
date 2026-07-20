@@ -34,7 +34,7 @@ $fullTitle = $pageTitle === 'AI Journal'
     : $pageTitle . ' | AI Journal';
 
 $bodyClasses = trim('app-shell ' . $bodyClass);
-$assetVersion = '20260720-shared-layout-1';
+$assetVersion = '20260720-layout-hotfix-2';
 ?>
 <!doctype html>
 <html lang="ja">
@@ -51,6 +51,7 @@ $assetVersion = '20260720-shared-layout-1';
     >
 </head>
 <body class="<?= e($bodyClasses) ?>">
+<!-- AI-JOURNAL-SHARED-LAYOUT-V2 -->
 <header class="site-header">
     <div class="header-inner">
         <a

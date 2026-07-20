@@ -419,3 +419,48 @@ button.danger,.button.danger { background:var(--danger); }
         text-align: center;
     }
 }
+
+
+/* Layout hotfix v2 */
+.consent-panel .consent-row {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+.consent-panel .consent-row + .consent-row {
+    margin-top: 15px !important;
+    padding-top: 15px !important;
+    border-top: 1px solid var(--line) !important;
+}
+
+.consent-panel .consent-row input[type="checkbox"] {
+    display: block !important;
+    position: static !important;
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    max-width: 20px !important;
+    height: 20px !important;
+    margin: 3px 0 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+
+.consent-panel .consent-row > span {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+}
+
+.site-header,
+.site-footer {
+    display: block !important;
+}
